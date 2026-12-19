@@ -2,7 +2,7 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { readSessionParent } from "./shared/session-parent.ts";
 import { homedir } from "node:os";
 import { relative } from "node:path";
-import { indexedColor, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
+import { indexedColor, parseColor, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 
 function formatCount(value: number): string {
   if (value >= 1_000_000) {
@@ -76,11 +76,11 @@ export default function (pi: ExtensionAPI) {
             .join(theme.fg("dim", " · "));
           const modelName = ctx.model?.name ?? ctx.model?.id ?? "no-model";
           const modelIdentity = `${ctx.model?.id ?? ""} ${ctx.model?.name ?? ""}`;
-          const family = /(?:^|[^a-z])(luna|terra|sol)(?:$|[^a-z])/i.exec(modelIdentity)?.[1]?.toLowerCase();
-          const modelColour = family === "luna" ? 2 : family === "terra" ? 3 : family === "sol" ? 1 : undefined;
+          const family = /(?:^|[^a-z])(luna|terra|sol|astra)(?:$|[^a-z])/i.exec(modelIdentity)?.[1]?.toLowerCase();
+          const modelColour = family === "luna" ? 2 : family === "terra" ? 3 : family === "sol" ? 1 : family === "astra" ? "#7F00FF" : undefined;
           const model = modelColour === undefined
             ? theme.fg("dim", modelName)
-            : theme.style(modelName, { fg: indexedColor(modelColour) });
+            : theme.style(modelName, { fg: parseColor(modelColour) });
           const padding = " ".repeat(Math.max(1, width - visibleWidth(left) - visibleWidth(model)));
           return [truncateToWidth(`${left}${padding}${model}`, width)];
         },

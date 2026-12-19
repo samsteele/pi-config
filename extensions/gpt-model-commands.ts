@@ -1,8 +1,8 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-const families = ["luna", "terra", "sol"] as const;
+const families = ["luna", "terra", "sol", "astra"] as const;
 const supportedProviders = new Set(["github-copilot", "openai", "openai-codex"]);
-const versionedModel = /^gpt-\d+(?:\.\d+)*-(luna|terra|sol)$/i;
+const versionedModel = new RegExp(`^gpt-\\d+(?:\\.\\d+)*-(${families.join("|")})$`, "i");
 const versionOrder = new Intl.Collator("en", { numeric: true });
 
 export default function (pi: ExtensionAPI) {
