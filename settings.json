@@ -22,5 +22,6 @@
   "compaction": {
     "enabled": false
   },
-  "hideThinkingBlock": true
+  "hideThinkingBlock": true,
+  "showHardwareCursor": true
 }
