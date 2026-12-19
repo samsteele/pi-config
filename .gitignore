@@ -1,0 +1,6 @@
+# Never commit credentials or local Pi state
+**/auth.json
+**/models-store.json
+**/sessions/
+**/*cache*/
+**/web-search-cache/

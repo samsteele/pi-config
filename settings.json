@@ -1,0 +1,22 @@
+{
+  "defaultProvider": "github-copilot",
+  "defaultModel": "gpt-6-luna",
+  "skills": [
+    "!~/.agents/skills/**",
+    "+skills/aws-cdk",
+    "+skills/aws-cdk-blocks"
+  ],
+  "packages": [
+    {
+      "source": "npm:@shopify/ai-toolkit",
+      "skills": [
+        "!skills/ucp/**"
+      ]
+    },
+    "npm:pi-web-access"
+  ],
+  "compaction": {
+    "enabled": false
+  },
+  "hideThinkingBlock": true
+}
