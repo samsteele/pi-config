@@ -2,7 +2,19 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { readSessionParent } from "./shared/session-parent.ts";
 import { homedir } from "node:os";
 import { relative } from "node:path";
-import { indexedColor, parseColor, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
+import { type Color, indexedColor, parseColor, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
+
+const modelColours = new Map<string, Color>();
+for (const [gpt, claude, colour] of [
+  ["luna", "haiku", 2],
+  ["terra", "sonnet", 3],
+  ["sol", "opus", 1],
+  ["astra", "fable", "#7F00FF"],
+] as const) {
+  const fg = parseColor(colour);
+  modelColours.set(gpt, fg);
+  modelColours.set(claude, fg);
+}
 
 function formatCount(value: number): string {
   if (value >= 1_000_000) {
@@ -76,11 +88,11 @@ export default function (pi: ExtensionAPI) {
             .join(theme.fg("dim", " · "));
           const modelName = ctx.model?.name ?? ctx.model?.id ?? "no-model";
           const modelIdentity = `${ctx.model?.id ?? ""} ${ctx.model?.name ?? ""}`;
-          const family = /(?:^|[^a-z])(luna|terra|sol|astra)(?:$|[^a-z])/i.exec(modelIdentity)?.[1]?.toLowerCase();
-          const modelColour = family === "luna" ? 2 : family === "terra" ? 3 : family === "sol" ? 1 : family === "astra" ? "#7F00FF" : undefined;
+          const family = modelIdentity.toLowerCase().split(/[^a-z]+/).find(word => modelColours.has(word));
+          const modelColour = modelColours.get(family ?? "");
           const model = modelColour === undefined
             ? theme.fg("dim", modelName)
-            : theme.style(modelName, { fg: parseColor(modelColour) });
+            : theme.style(modelName, { fg: modelColour });
           const padding = " ".repeat(Math.max(1, width - visibleWidth(left) - visibleWidth(model)));
           return [truncateToWidth(`${left}${padding}${model}`, width)];
         },
